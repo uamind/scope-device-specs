@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "app": "soul",
+  "sources": [
+    {
+      "source": "device_library_v2",
+      "ref": "d115cc9",
+      "sha256": "dee311c7449516c1fe6612e35b79e15a5b7a8e7d30a8959d82c0128e29a36038",
+      "fetched_at": null
+    }
+  ],
+  "updated_at": "2026-11-25T15:04:39+08:00",
+  "android": {
+    "pool": [
+      {
+        "ver": "5.74.1",
+        "hex": null,
+        "min_os": "12",
+        "max_os": "12",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.75.1",
+        "hex": null,
+        "min_os": "11",
+        "max_os": "11",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.82.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.90.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.91.1",
+        "hex": null,
+        "min_os": "11",
+        "max_os": "11",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.92.0",
+        "hex": null,
+        "min_os": "8.0.0",
+        "max_os": "8.0.0",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.96.1",
+        "hex": null,
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.1.0",
+        "hex": null,
+        "min_os": "12",
+        "max_os": "12",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.6.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.10.0",
+        "hex": null,
+        "min_os": "12",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.11.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.12.0",
+        "hex": null,
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.13.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.14.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.16.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.17.0",
+        "hex": null,
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.18.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.19.0",
+        "hex": null,
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.20.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.21.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "15",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.22.1",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.23.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.25.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.27.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.28.0",
+        "hex": null,
+        "min_os": "14",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.29.0",
+        "hex": null,
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.29.5",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.30.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.31.0",
+        "hex": null,
+        "min_os": "10",
+        "max_os": "14",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.32.0",
+        "hex": null,
+        "min_os": "12",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.33.0",
+        "hex": null,
+        "min_os": "12",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.34.0",
+        "hex": null,
+        "min_os": "15",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.35.0",
+        "hex": null,
+        "min_os": "15",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.36.0",
+        "hex": null,
+        "min_os": "9",
+        "max_os": "17",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.37.0",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.38.0",
+        "hex": null,
+        "min_os": "9",
+        "max_os": "17",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.38.5",
+        "hex": null,
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.39.0",
+        "hex": null,
+        "min_os": "10",
+        "max_os": "16",
+        "source": "device_library_v2"
+      }
+    ],
+    "ratio": {
+      "5.74.1": 0.0025,
+      "5.75.1": 0.0025,
+      "5.82.0": 0.0025,
+      "5.90.0": 0.0025,
+      "5.91.1": 0.0025,
+      "5.92.0": 0.0025,
+      "5.96.1": 0.0025,
+      "6.1.0": 0.0025,
+      "6.6.0": 0.0025,
+      "6.10.0": 0.005,
+      "6.11.0": 0.0025,
+      "6.12.0": 0.0025,
+      "6.13.0": 0.005,
+      "6.14.0": 0.0025,
+      "6.16.0": 0.0025,
+      "6.17.0": 0.0025,
+      "6.18.0": 0.005,
+      "6.19.0": 0.0025,
+      "6.20.0": 0.005,
+      "6.21.0": 0.0075,
+      "6.22.1": 0.005,
+      "6.23.0": 0.0075,
+      "6.25.0": 0.0025,
+      "6.27.0": 0.0025,
+      "6.28.0": 0.0075,
+      "6.29.0": 0.0025,
+      "6.29.5": 0.0025,
+      "6.30.0": 0.0075,
+      "6.31.0": 0.0075,
+      "6.32.0": 0.0075,
+      "6.33.0": 0.0125,
+      "6.34.0": 0.0125,
+      "6.35.0": 0.02,
+      "6.36.0": 0.03,
+      "6.37.0": 0.0075,
+      "6.38.0": 0.7275,
+      "6.38.5": 0.005,
+      "6.39.0": 0.0675
+    },
+    "rev_policy": "none",
+    "abi": [
+      "arm64"
+    ]
+  },
+  "iphone": {
+    "pool": [
+      {
+        "ver": "5.38.0",
+        "hex": null,
+        "min_os": "16.0.2",
+        "max_os": "16.0.2",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.64.0",
+        "hex": null,
+        "min_os": "14.6",
+        "max_os": "14.6",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.65.0",
+        "hex": null,
+        "min_os": "18.6.2",
+        "max_os": "18.6.2",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.66.0",
+        "hex": null,
+        "min_os": "17.5.1",
+        "max_os": "17.5.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.74.0",
+        "hex": null,
+        "min_os": "15.4.1",
+        "max_os": "15.4.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.82.0",
+        "hex": null,
+        "min_os": "18.5",
+        "max_os": "18.5",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.85.0",
+        "hex": null,
+        "min_os": "16.3.1",
+        "max_os": "16.3.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.87.1",
+        "hex": null,
+        "min_os": "13.6.1",
+        "max_os": "13.6.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.88.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.92.0",
+        "hex": null,
+        "min_os": "17.0.3",
+        "max_os": "17.1.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.93.1",
+        "hex": null,
+        "min_os": "18.6",
+        "max_os": "18.6",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.95.0",
+        "hex": null,
+        "min_os": "18.4.1",
+        "max_os": "18.4.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "5.99.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.1.0",
+        "hex": null,
+        "min_os": "16.5.1",
+        "max_os": "16.5.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.3.0",
+        "hex": null,
+        "min_os": "16.0.2",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.4.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.10.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.13.1",
+        "hex": null,
+        "min_os": "16.0.1",
+        "max_os": "16.0.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.14.0",
+        "hex": null,
+        "min_os": "16.2",
+        "max_os": "16.2",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.15.0",
+        "hex": null,
+        "min_os": "17.4.1",
+        "max_os": "17.4.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.16.0",
+        "hex": null,
+        "min_os": "18.5",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.17.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.18.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.19.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.20.0",
+        "hex": null,
+        "min_os": "15.6.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.21.0",
+        "hex": null,
+        "min_os": "18.1.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.22.1",
+        "hex": null,
+        "min_os": "18.1.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.23.0",
+        "hex": null,
+        "min_os": "17.5.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.24.0",
+        "hex": null,
+        "min_os": "18.6.2",
+        "max_os": "18.6.2",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.25.0",
+        "hex": null,
+        "min_os": "16.0.3",
+        "max_os": "17.5",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.26.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.27.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.28.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.29.0",
+        "hex": null,
+        "min_os": "17.3.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.30.0",
+        "hex": null,
+        "min_os": "16.5",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.31.0",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.31.1",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.32.0",
+        "hex": null,
+        "min_os": "15.4.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.33.0",
+        "hex": null,
+        "min_os": "17.1.2",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.34.0",
+        "hex": null,
+        "min_os": "17.2.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.35.0",
+        "hex": null,
+        "min_os": "15.3.1",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.37.0",
+        "hex": null,
+        "min_os": "15.2",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.38.0",
+        "hex": null,
+        "min_os": "14.0.1",
+        "max_os": "18.7.1",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.38.99",
+        "hex": null,
+        "min_os": "18.7",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      },
+      {
+        "ver": "6.39.0",
+        "hex": null,
+        "min_os": "15.5",
+        "max_os": "18.7",
+        "source": "device_library_v2"
+      }
+    ],
+    "ratio": {
+      "5.38.0": 0.004830917886,
+      "5.64.0": 0.004830917874,
+      "5.65.0": 0.004830917874,
+      "5.66.0": 0.004830917874,
+      "5.74.0": 0.004830917874,
+      "5.82.0": 0.004830917874,
+      "5.85.0": 0.004830917874,
+      "5.87.1": 0.004830917874,
+      "5.88.0": 0.004830917874,
+      "5.92.0": 0.009661835749,
+      "5.93.1": 0.004830917874,
+      "5.95.0": 0.004830917874,
+      "5.99.0": 0.004830917874,
+      "6.1.0": 0.004830917874,
+      "6.3.0": 0.009661835749,
+      "6.4.0": 0.004830917874,
+      "6.10.0": 0.004830917874,
+      "6.13.1": 0.004830917874,
+      "6.14.0": 0.004830917874,
+      "6.15.0": 0.004830917874,
+      "6.16.0": 0.014492753623,
+      "6.17.0": 0.004830917874,
+      "6.18.0": 0.009661835749,
+      "6.19.0": 0.004830917874,
+      "6.20.0": 0.009661835749,
+      "6.21.0": 0.009661835749,
+      "6.22.1": 0.009661835749,
+      "6.23.0": 0.014492753623,
+      "6.24.0": 0.004830917874,
+      "6.25.0": 0.014492753623,
+      "6.26.0": 0.004830917874,
+      "6.27.0": 0.004830917874,
+      "6.28.0": 0.004830917874,
+      "6.29.0": 0.028985507246,
+      "6.30.0": 0.014492753623,
+      "6.31.0": 0.004830917874,
+      "6.31.1": 0.004830917874,
+      "6.32.0": 0.024154589372,
+      "6.33.0": 0.014492753623,
+      "6.34.0": 0.024154589372,
+      "6.35.0": 0.053140096618,
+      "6.37.0": 0.028985507246,
+      "6.38.0": 0.565217391304,
+      "6.38.99": 0.004830917874,
+      "6.39.0": 0.014492753623
+    },
+    "rev_policy": "none"
+  },
+  "notes": "数据源根库 DeviceDataDecode.json（sha256 dee311c7…；Soul android 400 行 / iphone 207 行，全部可解析出版本 token）。hex 仅微信使用；Soul hex=null 是不适用，t15 后零告警。ratio 按原始行数占比，min_os/max_os 取该版本真实样本的观测区间。"
+}

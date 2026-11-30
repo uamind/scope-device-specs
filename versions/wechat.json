@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "app": "wechat",
+  "sources": [
+    {
+      "source": "device_library_v2",
+      "ref": "d115cc9",
+      "sha256": "dee311c7449516c1fe6612e35b79e15a5b7a8e7d30a8959d82c0128e29a36038",
+      "fetched_at": null
+    }
+  ],
+  "updated_at": "2026-11-25T15:04:39+08:00",
+  "android": {
+    "pool": [
+      {
+        "ver": "8.0.70.3060",
+        "hex": "0x28004652",
+        "min_os": "12",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "xweb": "1460149",
+        "mmwebsdk": "20260502"
+      },
+      {
+        "ver": "8.0.71.3080",
+        "hex": "0x28004750",
+        "min_os": "8.1.0",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "xweb": "1460149",
+        "mmwebsdk": "20260502"
+      },
+      {
+        "ver": "8.0.72.3100",
+        "hex": "0x28004853",
+        "min_os": "11",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "xweb": "1460149",
+        "mmwebsdk": "20260502"
+      },
+      {
+        "ver": "8.0.74.3120",
+        "hex": "0x28004A36",
+        "min_os": "9",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "xweb": "1460149",
+        "mmwebsdk": "20260502"
+      }
+    ],
+    "ratio": {
+      "8.0.70.3060": 0.05291005291,
+      "8.0.71.3080": 0.05291005291,
+      "8.0.72.3100": 0.100529100529,
+      "8.0.74.3120": 0.793650793651
+    },
+    "rev_policy": "unique-per-device",
+    "abi": [
+      "arm64"
+    ]
+  },
+  "iphone": {
+    "pool": [
+      {
+        "ver": "8.0.71",
+        "hex": "0x18004730",
+        "min_os": "26.2",
+        "max_os": "26.4",
+        "source": "device_library_v2",
+        "xweb": null,
+        "mmwebsdk": null
+      },
+      {
+        "ver": "8.0.72",
+        "hex": "0x18004825",
+        "min_os": "26.1",
+        "max_os": "26.3",
+        "source": "device_library_v2",
+        "xweb": null,
+        "mmwebsdk": null
+      },
+      {
+        "ver": "8.0.73",
+        "hex": "0x18004939",
+        "min_os": "18.5",
+        "max_os": "18.6",
+        "source": "device_library_v2",
+        "xweb": null,
+        "mmwebsdk": null
+      },
+      {
+        "ver": "8.0.74",
+        "hex": "0x18004a2d",
+        "min_os": "15.8",
+        "max_os": "26.5",
+        "source": "device_library_v2",
+        "xweb": null,
+        "mmwebsdk": null
+      }
+    ],
+    "ratio": {
+      "8.0.71": 0.035714285715,
+      "8.0.72": 0.035714285714,
+      "8.0.73": 0.035714285714,
+      "8.0.74": 0.892857142857
+    },
+    "rev_policy": "none"
+  },
+  "notes": "数据源根库 DeviceDataDecode.json（sha256 dee311c7…；微信 android 191 行 / iphone 56 行）。微信每条是 ver+hex+xweb+mmwebsdk 同组四元组；xweb/mmwebsdk 取该版本真实样本中的众数组合，其余组合未登记。8.0.75.3120 未进 pool：hex 0x28004A36 与 8.0.74.3120 冲突（同 hex 多版本），版本↔hex 无法唯一映射；同 hex 多版本 1 组，同版本多 hex 0 组。ratio 以入池行数 android 189 / iphone 56 为分母（8.0.75.3120 的 2 行不计）。坏签名 8.0.70(0x18004639) 已冻结拦截，不在 pool。"
+}

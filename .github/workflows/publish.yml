@@ -1,0 +1,229 @@
+name: publish
+
+# 数据 PR -> 只校验；main 上的提交 -> 校验；手动触发 -> 校验 → 生成 manifest → 签名 → tag → Release。
+# 私钥只从 Secrets 读取，落盘在 $RUNNER_TEMP 且用完即删，仓库内绝不出现私钥。
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      data_version:
+        description: "data_version（留空则用 manifest.json 里的值），形如 2026.12.01.1"
+        required: false
+        default: ""
+      channel:
+        description: "发布通道"
+        required: false
+        default: stable
+        type: choice
+        options: [stable, beta]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CRYPTOGRAPHY_VERSION: "46.0.5"
+
+jobs:
+  verify:
+    name: 校验数据 / manifest / SHA256SUMS
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==${CRYPTOGRAPHY_VERSION}" "pyyaml>=6"
+
+      - name: SHA256 全量校验
+        run: sha256sum -c SHA256SUMS
+
+      - name: manifest 与磁盘数据一致
+        run: python tools/rebuild_manifest.py --check
+
+      - name: workflow YAML 可解析
+        run: python -c "import glob, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in sorted(glob.glob('.github/workflows/*.yml'))]; print('yaml ok')"
+
+      - name: 仓库内无私钥
+        run: |
+          set -euo pipefail
+          leaked="$(git ls-files | grep -E '(^|/)[^/]*\.(pem|key|p8|p12|jks|keystore)$' | grep -v -E '(^|/)[^/]*-public\.pem$' || true)"
+          if [ -n "$leaked" ]; then
+            echo "::error::仓库里出现了疑似私钥文件："
+            echo "$leaked"
+            exit 1
+          fi
+          echo "ok: 没有私钥入库"
+
+  publish:
+    name: 生成 manifest / 签名 / tag / Release
+    needs: verify
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出（含历史，供 Release notes）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==${CRYPTOGRAPHY_VERSION}"
+
+      - name: 确定版本与 tag
+        id: ver
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.data_version }}
+          INPUT_CHANNEL: ${{ github.event.inputs.channel }}
+        run: |
+          set -euo pipefail
+          version="${INPUT_VERSION}"
+          if [ -z "$version" ]; then
+            version="$(python -c 'import json;print(json.load(open("manifest.json",encoding="utf-8"))["data_version"])')"
+          fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.[0-9]+$'; then
+            echo "::error::data_version 非法：$version"
+            exit 1
+          fi
+          channel="${INPUT_CHANNEL:-stable}"
+          {
+            echo "version=$version"
+            echo "channel=$channel"
+            echo "tag=spec-$version"
+          } >> "$GITHUB_OUTPUT"
+          echo "will publish spec-$version (channel=$channel)"
+
+      - name: 发布前再校验一次
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python tools/rebuild_manifest.py --check
+
+      - name: 生成 manifest
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          CHANNEL: ${{ steps.ver.outputs.channel }}
+        run: |
+          set -euo pipefail
+          python tools/rebuild_manifest.py --write --stamp \
+            --data-version "$VERSION" --channel "$CHANNEL"
+          python tools/rebuild_manifest.py --check
+          sha256sum -c SHA256SUMS
+
+      - name: 签名 manifest（私钥只从 Secrets 来）
+        env:
+          SPEC_SIGNING_KEY_PEM: ${{ secrets.SPEC_SIGNING_KEY_PEM }}
+          SPEC_SIGNING_KEY_ID: ${{ vars.SPEC_SIGNING_KEY_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SPEC_SIGNING_KEY_PEM:-}" ]; then
+            echo "::error::缺少 secrets.SPEC_SIGNING_KEY_PEM（见 README「密钥与 Secrets」）"
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/spec-signing.pem"
+          printf '%s\n' "$SPEC_SIGNING_KEY_PEM" > "$key"
+          trap 'rm -f "$key"' EXIT
+          python tools/sign_manifest.py sign \
+            --key "$key" \
+            --key-id "${SPEC_SIGNING_KEY_ID:-specs-2026}" \
+            --manifest manifest.json \
+            --out manifest.sig
+          rm -f "$key"
+          trap - EXIT
+          test ! -e "$key"
+          echo "私钥已从 runner 删除"
+
+      - name: 验签（公钥）
+        run: |
+          set -euo pipefail
+          if [ -f keys/spec-signing-public.pem ]; then
+            python tools/sign_manifest.py verify \
+              --public-key keys/spec-signing-public.pem \
+              --manifest manifest.json \
+              --sig manifest.sig \
+              --expect-key-id "${{ vars.SPEC_SIGNING_KEY_ID || 'specs-2026' }}"
+          else
+            echo "::warning::未提交 keys/spec-signing-public.pem，本次跳过验签；请把公钥入库供客户端复用"
+          fi
+
+      - name: 打包 Release 产物
+        run: |
+          set -euo pipefail
+          if ! command -v zstd >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq zstd
+          fi
+          tar --zstd -cf spec-pack.tar.zst \
+            manifest.json manifest.sig SHA256SUMS README.md CHANGELOG.md \
+            models schema shells versions
+          sha256sum spec-pack.tar.zst > spec-pack.tar.zst.sha256
+          ls -lh spec-pack.tar.zst manifest.json manifest.sig
+
+      - name: 回写 manifest 与签名
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name  "scope-specs-bot"
+          git config user.email "scope-specs-bot@users.noreply.github.com"
+          git add -- manifest.json SHA256SUMS manifest.sig
+          if git diff --cached --quiet; then
+            echo "::notice::manifest 无变化，跳过提交"
+          else
+            git commit -m "chore(publish): $VERSION manifest"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: 打 tag
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "::notice::远端已存在 $TAG，跳过打 tag"
+          else
+            git tag -a "$TAG" -m "SCOPE device specs $VERSION"
+            git push origin "refs/tags/$TAG"
+          fi
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          printf '%s\n' \
+            "SCOPE 机型规格数据 $VERSION" \
+            "" \
+            "- \`manifest.json\` / \`manifest.sig\`：ECDSA P-256 分离签名" \
+            "- \`spec-pack.tar.zst\`：整包快照（附 \`spec-pack.tar.zst.sha256\`）" \
+            "- \`SHA256SUMS\`：逐文件摘要，\`sha256sum -c\` 可直接校验" \
+            "" > "$notes"
+          jq -r '"机型 \(.counts.models)（Android \(.counts.models_android) / iOS \(.counts.models_ios)），变体 \(.counts.variants)，壳 \(.counts.shells)，版本池 \(.counts.version_pools)，数据文件 \(.files | length)\n生成时间 \(.generated_at) · schema_version \(.schema_version)"' manifest.json >> "$notes"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber \
+              spec-pack.tar.zst spec-pack.tar.zst.sha256 manifest.json manifest.sig SHA256SUMS
+          else
+            gh release create "$TAG" --verify-tag \
+              --title "SCOPE device specs $VERSION" \
+              --notes-file "$notes" \
+              spec-pack.tar.zst spec-pack.tar.zst.sha256 manifest.json manifest.sig SHA256SUMS
+          fi

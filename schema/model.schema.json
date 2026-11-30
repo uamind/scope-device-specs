@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kunkun.local/specs/schema/model.schema.json",
+  "title": "KunKun 机型规范记录",
+  "description": "计划书 §3.2/§3.3 + S1b。specs/models/*.jsonl 一行一条。取不到的字段一律 null（= 尚未采集），不是默认值；identity.model 可为 null（无型号记录，配 identity.family）；platform 支持 android / ios / harmonyos；完整性与跨字段不变量由 libs/spec_registry.py 的 validate_model() 负责。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "platform",
+    "identity",
+    "os",
+    "display",
+    "soc",
+    "webgl",
+    "evidence",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(android|ios|harmonyos):[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$",
+      "description": "稳定主键：<platform>:<manufacturer slug>:<model slug>，全小写。"
+    },
+    "platform": {
+      "enum": [
+        "android",
+        "ios",
+        "harmonyos"
+      ],
+      "description": "harmonyos 记录保留 UA 原值（如 12 / 6.1），sdk_int / build.id / display 允许为 null。"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "os": {
+      "$ref": "#/$defs/os"
+    },
+    "display": {
+      "$ref": "#/$defs/display"
+    },
+    "soc": {
+      "$ref": "#/$defs/soc"
+    },
+    "webgl": {
+      "$ref": "#/$defs/webgl"
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "osVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)*$",
+      "description": "系统版本 token：Android \"16\" / iOS \"18.7\"。"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manufacturer",
+        "brand",
+        "model",
+        "marketname",
+        "device",
+        "product"
+      ],
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "null = 无型号记录（如 iOS 泛化机型），用 family 标识；不是错误。"
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "无型号记录的分族标识，如 iphone-generic；有具体 model 时可留 null。"
+        },
+        "marketname": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "device": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "product": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "incremental": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "security_patch": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "osVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "sdk_int",
+        "weight",
+        "build"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/osVersion"
+        },
+        "sdk_int": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "build": {
+          "$ref": "#/$defs/build"
+        },
+        "evidence": {
+          "enum": [
+            "measured",
+            "imported",
+            "derived",
+            "template",
+            "conflict",
+            null
+          ]
+        },
+        "notes": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "os": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support",
+        "variants"
+      ],
+      "properties": {
+        "support": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_version",
+            "max_version"
+          ],
+          "properties": {
+            "min_version": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/osVersion"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_version": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/osVersion"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/osVariant"
+          }
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "physical",
+        "css",
+        "form_factor",
+        "vendor_overrides"
+      ],
+      "properties": {
+        "physical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width_px",
+            "height_px",
+            "density_dpi"
+          ],
+          "properties": {
+            "width_px": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "height_px": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "density_dpi": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "css": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height",
+            "pixel_ratio"
+          ],
+          "properties": {
+            "width": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "height": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "pixel_ratio": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "form_factor": {
+          "enum": [
+            "phone",
+            "tablet",
+            "foldable",
+            null
+          ]
+        },
+        "vendor_overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status_bar_px",
+            "density_scale"
+          ],
+          "properties": {
+            "status_bar_px": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "density_scale": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "font_scale": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "UA CurrentFontScale 观测原值；只存观测值，不反推 dpi，不做归一/四舍五入。"
+            }
+          }
+        }
+      }
+    },
+    "soc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chipset",
+        "model",
+        "gpu",
+        "gpu_vendor"
+      ],
+      "properties": {
+        "chipset": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "gpu": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "gpu_vendor": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "webgl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "renderer",
+        "vendor",
+        "angle_renderer",
+        "max_texture_size"
+      ],
+      "properties": {
+        "renderer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "vendor": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "angle_renderer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "max_texture_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "fields"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "measured",
+            "observed",
+            "imported",
+            "derived",
+            "template",
+            "conflict"
+          ],
+          "description": "observed = 同一份 UA 里自带的观测值（Pixel/、StatusBarHeight/、GlobalDensityScale/、CurrentFontScale/）；derived 仍保留给规范推导字段，旧记录无需改动。"
+        },
+        "fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "ref",
+        "sha256",
+        "fetched_at"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "license": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    }
+  }
+}

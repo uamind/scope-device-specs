@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "app": "wechat",
+  "shells": [
+    {
+      "id": "wechat.android",
+      "app": "wechat",
+      "platform": "android",
+      "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/{chrome_version} Mobile Safari/537.36 XWEB/{xweb} MMWEBSDK/{mmwebsdk} MMWEBID/{mmwebid} REV/{rev} MicroMessenger/{wechat_version}({wechat_hex}) WeChat/arm64 Weixin NetType/{net_type} Language/zh_CN ABI/arm64",
+      "tokens": {
+        "os_version": {
+          "source": "model.os.variants.version",
+          "required": true,
+          "pattern": null,
+          "description": "本轮 os.variants[i].version",
+          "example": null
+        },
+        "model": {
+          "source": "model.identity.model",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "build_id": {
+          "source": "derived.build_id",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "chrome_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": "与 xweb/mmwebsdk 同属一条 variants 记录",
+          "example": null
+        },
+        "xweb": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "mmwebsdk": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "mmwebid": {
+          "source": "derived.mmwebid",
+          "required": false,
+          "pattern": null,
+          "description": "会话层随机数字",
+          "example": null
+        },
+        "rev": {
+          "source": "derived.rev",
+          "required": true,
+          "pattern": null,
+          "description": "会话层唯一 REV",
+          "example": null
+        },
+        "wechat_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": "微信版本池条目",
+          "example": null
+        },
+        "wechat_hex": {
+          "source": "version.hex",
+          "required": true,
+          "pattern": null,
+          "description": "版本池登记值，Android 0x28 前缀",
+          "example": null
+        },
+        "net_type": {
+          "source": "session.net_type",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [
+        {
+          "id": "chrome-xweb-mmwebsdk-one-record",
+          "kind": "table",
+          "lhs": "chrome_version",
+          "rhs": "xweb,mmwebsdk",
+          "table": "shells/wechat.json#variants",
+          "pattern": null,
+          "tolerance": null,
+          "description": "计划书 §3.4：Chrome/XWEB/MMWEBSDK 三者必须来自同一条真实 variants 记录，禁止自由组合"
+        },
+        {
+          "id": "hex-family-android",
+          "kind": "prefix",
+          "lhs": "wechat_hex",
+          "rhs": "0x28",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "Android 微信 MicroMessenger/…(0x28…)"
+        },
+        {
+          "id": "rev-unique",
+          "kind": "unique",
+          "lhs": "rev",
+          "rhs": null,
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "每条 UA 的 REV 唯一，由会话层生成"
+        }
+      ],
+      "variants": [
+        {
+          "id": "chrome146-xweb1460149-sdk20260502",
+          "when": {
+            "weight": 105
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20260502"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20260202",
+          "when": {
+            "weight": 21
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20260202"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20260404",
+          "when": {
+            "weight": 9
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20260404"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460093-sdk20260502",
+          "when": {
+            "weight": 8
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460093",
+            "mmwebsdk": "20260502"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome142-xweb1420283-sdk20260502",
+          "when": {
+            "weight": 7
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "142.0.7444.173",
+            "xweb": "1420283",
+            "mmwebsdk": "20260502"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome132-xweb1320205-sdk202604030002",
+          "when": {
+            "weight": 7
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "132.0.0.0",
+            "xweb": "1320205",
+            "mmwebsdk": "202604030002"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460093-sdk20260202",
+          "when": {
+            "weight": 5
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460093",
+            "mmwebsdk": "20260202"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20260201",
+          "when": {
+            "weight": 5
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20260201"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460093-sdk20260201",
+          "when": {
+            "weight": 3
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460093",
+            "mmwebsdk": "20260201"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20251101",
+          "when": {
+            "weight": 2
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20251101"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20250201",
+          "when": {
+            "weight": 2
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20250201"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460205-sdk20260502",
+          "when": {
+            "weight": 2
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460205",
+            "mmwebsdk": "20260502"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome146-xweb1460149-sdk20260101",
+          "when": {
+            "weight": 2
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178",
+            "xweb": "1460149",
+            "mmwebsdk": "20260101"
+          },
+          "notes": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 wechat/android 191 条真实 UA（XWEB/MMWEBSDK 联动三元组按库内条数加权）；MMWEBID/REV 属会话层，由 ua_builder 用 rng 生成。",
+      "requires": [
+        "model",
+        "build"
+      ],
+      "applies_chrome_matrix": false
+    },
+    {
+      "id": "wechat.ios",
+      "app": "wechat",
+      "platform": "ios",
+      "template": "Mozilla/5.0 (iPhone; CPU iPhone OS {os_us} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/{wechat_version}({wechat_hex}) NetType/{net_type} Language/zh_CN",
+      "tokens": {
+        "os_us": {
+          "source": "derived.os_us",
+          "required": true,
+          "pattern": null,
+          "description": "18.7 → 18_7",
+          "example": null
+        },
+        "wechat_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "wechat_hex": {
+          "source": "version.hex",
+          "required": true,
+          "pattern": null,
+          "description": "版本池登记值，iOS 0x18 前缀",
+          "example": null
+        },
+        "net_type": {
+          "source": "session.net_type",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [
+        {
+          "id": "hex-family-ios",
+          "kind": "prefix",
+          "lhs": "wechat_hex",
+          "rhs": "0x18",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "iOS 微信 MicroMessenger/…(0x18…)"
+        }
+      ],
+      "variants": [],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 wechat/iphone 56 条真实 UA；iOS 无 REV/MMWEBID。",
+      "requires": [],
+      "applies_chrome_matrix": false
+    }
+  ],
+  "notes": "微信壳：Android 的三元组联动查表放在 variants[]，iOS 只依赖版本池的 ver+hex。"
+}

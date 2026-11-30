@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kunkun.local/specs/schema/version.schema.json",
+  "title": "KunKun 壳版本池规范",
+  "description": "计划书 §五。specs/versions/<app>.json：一个 app 一份，按平台分池；版本是整组 token（ver+hex+xweb+mmwebsdk…），切版本必须整组切；ratio 由 quantize_ratio 精确落地。hex 是微信专属字段：wechat 缺 hex 的版本不参与合成；QQ/Soul 不适用（留 null 或省略 key），自有 token 用 build/appid/tbs/mqq 等显式字段。validate_version() 校验联动与占比。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "app"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "android"
+      ]
+    },
+    {
+      "required": [
+        "iphone"
+      ]
+    },
+    {
+      "required": [
+        "ipad"
+      ]
+    },
+    {
+      "required": [
+        "ios"
+      ]
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "app": {
+      "enum": [
+        "wechat",
+        "qq",
+        "soul",
+        "browser",
+        "webview"
+      ]
+    },
+    "android": {
+      "$ref": "#/$defs/platformPool"
+    },
+    "iphone": {
+      "$ref": "#/$defs/platformPool"
+    },
+    "ipad": {
+      "$ref": "#/$defs/platformPool"
+    },
+    "ios": {
+      "$ref": "#/$defs/platformPool"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "versionToken": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)*$"
+    },
+    "hexToken": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{8}$"
+    },
+    "poolEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ver"
+      ],
+      "properties": {
+        "ver": {
+          "$ref": "#/$defs/versionToken"
+        },
+        "chrome_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+){1,3}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "browser / webview 的完整 Chrome 版本。Chrome 主版本以池为准，壳 variants 里的 chrome_version 只作缺池兜底。"
+        },
+        "brands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "version",
+              "weight"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "description": "browser 池的品牌包装候选与权重；webview 不需要。"
+        },
+        "hex": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hexToken"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "仅 app=wechat 使用：MicroMessenger/{ver}(0x28…/0x18…)，只按真实样本登记；wechat 无样本时写 null（validator 报 version.hex_missing）。QQ/Soul 不适用：留 null 或省略 key，不产生任何 issue；若某 app 将来确有自有 token（如 QQ 的 V1_AND_SQ_…），请用显式字段名（build/appid/tbs/mqq）表达，不要复用 hex。"
+        },
+        "xweb": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mmwebsdk": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{8,12}$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "库内实测 8~12 位（如 20260502 / 202604030002），不是固定 8 位。"
+        },
+        "build": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "QQ 安卓 V1_AND_SQ_{ver}_{build}_YYB_D 里的 build 序号。"
+        },
+        "appid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tbs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mqq": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "min_os": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/versionToken"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "与 os.variants[].version 交叉过滤：低于 min_os 的本轮系统版本不参与该条目。"
+        },
+        "max_os": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/versionToken"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abi": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "platformPool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pool"
+      ],
+      "properties": {
+        "pool": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/poolEntry"
+          }
+        },
+        "ratio": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "rev_policy": {
+          "enum": [
+            "unique-per-device",
+            "shared",
+            "none",
+            null
+          ]
+        },
+        "abi": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "ref",
+        "sha256",
+        "fetched_at"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

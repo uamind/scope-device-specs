@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "app": "browser",
+  "sources": [
+    {
+      "source": "device_library_v2",
+      "ref": "d115cc9",
+      "sha256": "dee311c7449516c1fe6612e35b79e15a5b7a8e7d30a8959d82c0128e29a36038",
+      "fetched_at": null
+    }
+  ],
+  "updated_at": "2026-11-25T15:04:39+08:00",
+  "android": {
+    "pool": [
+      {
+        "ver": "99",
+        "hex": null,
+        "chrome_version": "99.0.4844.88",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "14.0.2.313",
+            "weight": 0.5
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "14.0.2.317",
+            "weight": 0.5
+          }
+        ],
+        "min_os": "12",
+        "max_os": "12",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "109",
+        "hex": null,
+        "chrome_version": "109.0.5414.118",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "18.2.240613",
+            "weight": 1.0
+          }
+        ],
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "114",
+        "hex": null,
+        "chrome_version": "114.0.5735.196",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.9.303",
+            "weight": 0.045454545455
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "17.0.4.302",
+            "weight": 0.090909090909
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "17.0.4.303",
+            "weight": 0.863636363636
+          }
+        ],
+        "min_os": "10",
+        "max_os": "12",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "120",
+        "hex": null,
+        "chrome_version": "120.0.6099.193",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.1020318",
+            "weight": 1.0
+          }
+        ],
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "121",
+        "hex": null,
+        "chrome_version": "121.0.6167.71",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.15.1020403",
+            "weight": 1.0
+          }
+        ],
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "122",
+        "hex": null,
+        "chrome_version": "122.0.6261.119",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "19.3.70417",
+            "weight": 0.5
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.2.80902",
+            "weight": 0.5
+          }
+        ],
+        "min_os": "14",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "126",
+        "hex": null,
+        "chrome_version": "126.0.6478.71",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.5.311",
+            "weight": 1.0
+          }
+        ],
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "130",
+        "hex": null,
+        "chrome_version": "130.0.6723.103",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.8.304",
+            "weight": 0.5
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.2000209",
+            "weight": 0.5
+          }
+        ],
+        "min_os": "14",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 130.0.6723.103×1, 130.0.6723.86×1；取众数 130.0.6723.103"
+      },
+      {
+        "ver": "131",
+        "hex": null,
+        "chrome_version": "131.0.6778.200",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.4.303",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "27.1.1.1",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "27.2.10.4",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.0.60.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.1.3.1",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.2.0.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.3.4.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.6.0.1",
+            "weight": 0.032258064516
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.7.0.1",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.7.0.6",
+            "weight": 0.032258064516
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.7.45.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.8.0.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.8.3.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.8.30.0",
+            "weight": 0.032258064516
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.8.31.0",
+            "weight": 0.048387096774
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.9.0.1",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "28.9.0.5",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.0.0.0",
+            "weight": 0.096774193548
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.0.3.0",
+            "weight": 0.129032258065
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.0.3.1",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.0.3.3",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.0.40.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.0.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.1.0",
+            "weight": 0.209677419355
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.1.4",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.1.5",
+            "weight": 0.048387096774
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.1.6",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.1.60.0",
+            "weight": 0.032258064516
+          },
+          {
+            "name": "VivoBrowser",
+            "version": "29.2.0.0",
+            "weight": 0.016129032258
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.15.1020403",
+            "weight": 0.016129032258
+          }
+        ],
+        "min_os": "9",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 131.0.6778.200×60, 131.0.6778.260×2；取众数 131.0.6778.200"
+      },
+      {
+        "ver": "132",
+        "hex": null,
+        "chrome_version": "132.0.0.0",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "6.1.4.303",
+            "weight": 0.5
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "6.1.4.321",
+            "weight": 0.5
+          }
+        ],
+        "min_os": "10",
+        "max_os": "10",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "134",
+        "hex": null,
+        "chrome_version": "134.0.6998.136",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.4.303",
+            "weight": 0.096385542169
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.5.300",
+            "weight": 0.072289156627
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.5.311",
+            "weight": 0.096385542169
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.6.310",
+            "weight": 0.120481927711
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.7.301",
+            "weight": 0.10843373494
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.8.304",
+            "weight": 0.10843373494
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.1020129",
+            "weight": 0.072289156627
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.2000209",
+            "weight": 0.060240963855
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.13.1040306",
+            "weight": 0.084337349398
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.13.1090317",
+            "weight": 0.084337349398
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.1020318",
+            "weight": 0.048192771084
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.15.1020403",
+            "weight": 0.048192771084
+          }
+        ],
+        "min_os": "9",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "135",
+        "hex": null,
+        "chrome_version": "135.0.7049.79",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.1030209",
+            "weight": 0.238095238095
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.1030226",
+            "weight": 0.047619047619
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.1020318",
+            "weight": 0.095238095238
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.3020331",
+            "weight": 0.047619047619
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.16.1020421",
+            "weight": 0.190476190476
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.17.1030507",
+            "weight": 0.238095238095
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.3.810421",
+            "weight": 0.047619047619
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.8.101224",
+            "weight": 0.047619047619
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.8.61205",
+            "weight": 0.047619047619
+          }
+        ],
+        "min_os": "11",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "138",
+        "hex": null,
+        "chrome_version": "138.0.7204.180",
+        "brands": [
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.4.303",
+            "weight": 0.141176470588
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.5.300",
+            "weight": 0.070588235294
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.5.311",
+            "weight": 0.047058823529
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.6.310",
+            "weight": 0.082352941176
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.7.301",
+            "weight": 0.070588235294
+          },
+          {
+            "name": "HuaweiBrowser",
+            "version": "16.0.8.304",
+            "weight": 0.070588235294
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.1020129",
+            "weight": 0.070588235294
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.12.2000209",
+            "weight": 0.058823529412
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.13.1040306",
+            "weight": 0.129411764706
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.13.1090317",
+            "weight": 0.094117647059
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.1020318",
+            "weight": 0.070588235294
+          },
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.15.1020403",
+            "weight": 0.094117647059
+          }
+        ],
+        "min_os": "10",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 138.0.7204.157×11, 138.0.7204.168×7, 138.0.7204.179×1, 138.0.7204.180×64, 138.0.7204.63×2；取众数 138.0.7204.180"
+      },
+      {
+        "ver": "140",
+        "hex": null,
+        "chrome_version": "140.0.7339.207",
+        "brands": [
+          {
+            "name": "XiaoMi/MiuiBrowser",
+            "version": "20.14.1020318",
+            "weight": 1.0
+          }
+        ],
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      }
+    ],
+    "ratio": {
+      "99": 0.006993006993,
+      "109": 0.003496503494,
+      "114": 0.076923076923,
+      "120": 0.003496503497,
+      "121": 0.003496503497,
+      "122": 0.006993006993,
+      "126": 0.003496503497,
+      "130": 0.006993006993,
+      "131": 0.216783216783,
+      "132": 0.006993006993,
+      "134": 0.29020979021,
+      "135": 0.073426573427,
+      "138": 0.297202797203,
+      "140": 0.003496503497
+    },
+    "rev_policy": "none",
+    "abi": [
+      "arm64"
+    ]
+  },
+  "notes": "Android 系统浏览器池：只取根库 browser/android 中非 wv、且品牌段为 HuaweiBrowser / XiaoMi/MiuiBrowser / VivoBrowser 的 286 条；UCBrowser 99、HeyTapBrowser 42、无品牌 114、Samsung/EdgA 2 不登记；wv 316 条另见 webview.json。ver=Chrome 主版本，chrome_version=该主版本观测众数全版本；brands 列出该主版本下的品牌段原值与占比。"
+}

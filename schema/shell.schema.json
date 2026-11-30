@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kunkun.local/specs/schema/shell.schema.json",
+  "title": "KunKun 壳（UA 文法）规范：集合或单壳",
+  "description": "计划书 §3.4。specs/shells/<app>.json 每个文件是一个集合（wechat/qq/soul 各含 android+ios，browser 含 Chrome Android 与 Safari iOS，webview 含 Android WebView）；单壳文档仍被接受，便于夹具与增量维护。template 是唯一文法来源，{token} 必须在 tokens 里声明；constants 只放固定串/开关；tables 放查表（如 status_bar_dp 按系统版本）；invariants 声明跨字段联动；variants 描述同平台差异（如微信 Android Chrome/XWEB/MMWEBSDK 联动三元组、鸿蒙 UA）。由 libs/ua_builder.py 消费，validate_shell() 校验。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/collection"
+    },
+    {
+      "$ref": "#/$defs/shell"
+    }
+  ],
+  "$defs": {
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "app",
+        "shells"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "app": {
+          "enum": [
+            "wechat",
+            "qq",
+            "soul",
+            "browser",
+            "webview"
+          ]
+        },
+        "shells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/shell"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "shell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "app",
+        "platform",
+        "template",
+        "tokens"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "壳规范稳定 id，如 wechat.android / safari.ios。"
+        },
+        "app": {
+          "enum": [
+            "wechat",
+            "qq",
+            "soul",
+            "browser",
+            "safari",
+            "webview"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "android",
+            "ios"
+          ]
+        },
+        "template": {
+          "type": "string",
+          "minLength": 1,
+          "description": "UA 文法模板，槽位写作 {token}；不得出现未在 tokens 声明的槽位。"
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/token"
+          }
+        },
+        "constants": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "tables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "description": "多维查表（如 status_bar_dp: {\"12\": 24, \"16\": 24}），只放规则数据。"
+        },
+        "requires": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "model",
+              "display",
+              "build"
+            ]
+          },
+          "description": "合成该壳所需的机型规格（缺省=不需要）：model=identity.model 非空；display=physical.width_px / density_dpi / css.pixel_ratio 非空；build=选中变体 build.id 非空。不满足由 check_shell_requires()/validate_round()/validate_shell(models=…) 拒绝，code=shell.requires_unsatisfied。"
+        },
+        "applies_chrome_matrix": {
+          "type": "boolean",
+          "description": "是否对 UA 里的 Chrome/{major} 套用 min_sdk_matrix：系统浏览器/WebView=true（缺省），App 内嵌壳（微信/QQ/灵魂）=false（TBS 自带 WebView 落后于系统 Chrome 是正常现象）。"
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/invariant"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "required"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$",
+          "description": "取值来源指针：model.identity.model / model.os.variants.build.id / model.display.physical.width_px / version.ver / version.hex / session.net_type / derived.pixel_width / constant（壳 constants 里的同名值）等，由 ua_builder 解析；不得凭空取值。"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "pattern": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "example": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "lhs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "kind": {
+          "enum": [
+            "equals",
+            "table",
+            "range",
+            "regex",
+            "prefix",
+            "unique"
+          ]
+        },
+        "lhs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rhs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pattern": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "description": "选择条件：platform / manufacturer / os_major / min_os / max_os / net_type / weight（加权随机）；未知键在 ua_builder 里直接拒绝。"
+        },
+        "template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "constants": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "ref",
+        "sha256",
+        "fetched_at"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetched_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

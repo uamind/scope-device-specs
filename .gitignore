@@ -1,0 +1,23 @@
+# 私钥与凭据：绝不入库（CI 只从 Secrets 读取）
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+
+# 公钥可以入库，客户端与 CI 共用
+!keys/*-public.pem
+!keys/*.pub
+
+# 构建产物
+spec-pack.tar.zst
+spec-pack.tar.zst.sha256
+
+# 本机杂项
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

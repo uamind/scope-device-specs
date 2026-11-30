@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "app": "webview",
+  "shells": [
+    {
+      "id": "webview.android",
+      "app": "webview",
+      "platform": "android",
+      "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/{chrome_version} Mobile Safari/537.36",
+      "tokens": {
+        "os_version": {
+          "source": "model.os.variants.version",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "model": {
+          "source": "model.identity.model",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "build_id": {
+          "source": "derived.build_id",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "chrome_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [
+        {
+          "id": "chrome-from-pool",
+          "kind": "table",
+          "lhs": "chrome_version",
+          "rhs": "version.chrome_version",
+          "table": "specs/versions/webview.json#pool",
+          "pattern": null,
+          "tolerance": null,
+          "description": "Chrome 主版本以版本池为准；shell variants 的 chrome_version 只在缺池时兜底，品牌段与固定串仍由 variants 提供。"
+        }
+      ],
+      "variants": [
+        {
+          "id": "chrome146",
+          "when": {
+            "weight": 191
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "146.0.7680.178"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome121",
+          "when": {
+            "weight": 515
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome134",
+          "when": {
+            "weight": 139
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "134.0.6998.136"
+          },
+          "notes": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "Android WebView：库内浏览器池 Version/4.0 + wv 形态（Chromium 134/121/146 三个真实版本）。 Chrome 主版本来自版本池（pool[].chrome_version / ver）；variants[].chrome_version 仅缺池兜底。",
+      "requires": [
+        "model",
+        "build"
+      ],
+      "applies_chrome_matrix": true
+    }
+  ],
+  "notes": "WebView 壳：只描述 Android WebView 的 wv + Version/4.0 文法。"
+}

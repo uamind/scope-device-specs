@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "app": "browser",
+  "shells": [
+    {
+      "id": "browser.android",
+      "app": "browser",
+      "platform": "android",
+      "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version} {browser_name}/{browser_version} Mobile Safari/537.36",
+      "tokens": {
+        "os_version": {
+          "source": "model.os.variants.version",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "model": {
+          "source": "model.identity.model",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "build_id": {
+          "source": "derived.build_id",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "chrome_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "browser_name": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "browser_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [
+        {
+          "id": "chrome-from-pool",
+          "kind": "table",
+          "lhs": "chrome_version",
+          "rhs": "version.chrome_version",
+          "table": "specs/versions/browser.json#pool",
+          "pattern": null,
+          "tolerance": null,
+          "description": "Chrome 主版本以版本池为准；shell variants 的 chrome_version 只在缺池时兜底，品牌段与固定串仍由 variants 提供。"
+        }
+      ],
+      "variants": [
+        {
+          "id": "huawei-16_0_5_311",
+          "when": {
+            "weight": 120
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "138.0.7204.180",
+            "browser_name": "HuaweiBrowser",
+            "browser_version": "16.0.5.311"
+          },
+          "notes": null
+        },
+        {
+          "id": "miui-20_8_101224",
+          "when": {
+            "weight": 107
+          },
+          "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version} Mobile Safari/537.36 XiaoMi/MiuiBrowser/{browser_version}",
+          "constants": {
+            "chrome_version": "135.0.7049.79",
+            "browser_name": "XiaoMi/MiuiBrowser",
+            "browser_version": "20.8.101224"
+          },
+          "notes": "库内 MiuiBrowser 把品牌段放在 Safari 之后。"
+        },
+        {
+          "id": "vivo-29_1_1_0",
+          "when": {
+            "weight": 65
+          },
+          "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version} Mobile Safari/537.36 VivoBrowser/{browser_version}",
+          "constants": {
+            "chrome_version": "131.0.6778.200",
+            "browser_name": "VivoBrowser",
+            "browser_version": "29.1.1.0"
+          },
+          "notes": "库内 VivoBrowser 把品牌段放在 Safari 之后。"
+        }
+      ],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "系统浏览器（Android）：语法取自库内 browser/android 871 条真实 UA 的 Chrome 家族，占位符只有机型/系统/Build 与浏览器版本。 Chrome 主版本来自版本池（pool[].chrome_version / ver）；variants[].chrome_version 仅缺池兜底。",
+      "requires": [
+        "model",
+        "build"
+      ],
+      "applies_chrome_matrix": true
+    },
+    {
+      "id": "safari.ios",
+      "app": "safari",
+      "platform": "ios",
+      "template": "Mozilla/5.0 (iPhone; CPU iPhone OS {os_us} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/{os_dotted} Mobile/15E148 Safari/604.1",
+      "tokens": {
+        "os_us": {
+          "source": "derived.os_us",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "os_dotted": {
+          "source": "derived.os_dotted",
+          "required": true,
+          "pattern": null,
+          "description": "Version/ 段用点分版本",
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [],
+      "variants": [],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "Safari iOS：Version/{os} 与 CPU iPhone OS {os 下划线} 同源（计划书 §3.4）。",
+      "requires": [],
+      "applies_chrome_matrix": true
+    }
+  ],
+  "notes": "系统浏览器壳：Android 用 Chrome 家族模板，iOS 用 Safari 模板。"
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "app": "soul",
+  "shells": [
+    {
+      "id": "soul.android",
+      "app": "soul",
+      "platform": "android",
+      "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/{chrome_version} MQQBrowser/{mqq_version} TBS/{tbs} Mobile Safari/537.36 SoulApp/{soul_version}/{soul_token}/{soul_time}/{soul_abi}/{soul_abi_suffix}",
+      "tokens": {
+        "os_version": {
+          "source": "model.os.variants.version",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "model": {
+          "source": "model.identity.model",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "build_id": {
+          "source": "derived.build_id",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "chrome_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "mqq_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "tbs": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "soul_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "soul_token": {
+          "source": "derived.soul_token",
+          "required": false,
+          "pattern": null,
+          "description": "会话层 token，库内结构 base64url(model+random)__32hex",
+          "example": null
+        },
+        "soul_time": {
+          "source": "derived.soul_time",
+          "required": false,
+          "pattern": null,
+          "description": "会话层时间 MMDDhhmm",
+          "example": null
+        },
+        "soul_abi": {
+          "source": "derived.soul_abi",
+          "required": false,
+          "pattern": null,
+          "description": "会话层/壳常量",
+          "example": null
+        },
+        "soul_abi_suffix": {
+          "source": "derived.soul_abi_suffix",
+          "required": false,
+          "pattern": null,
+          "description": "库内 /a 或 /h",
+          "example": null
+        }
+      },
+      "constants": {
+        "mqq_version": "6.2",
+        "soul_abi": "arm64-v8a",
+        "soul_abi_suffix": "a"
+      },
+      "invariants": [
+        {
+          "id": "soul-token-shape",
+          "kind": "regex",
+          "lhs": "soul_token",
+          "rhs": null,
+          "table": null,
+          "pattern": "^[A-Za-z0-9_-]+__[0-9a-f]{32}$",
+          "tolerance": null,
+          "description": "库内 token 结构：base64url 前缀 + __ + 32 位 hex"
+        },
+        {
+          "id": "soul-time-shape",
+          "kind": "regex",
+          "lhs": "soul_time",
+          "rhs": null,
+          "table": null,
+          "pattern": "^[0-9]{8}$",
+          "tolerance": null,
+          "description": "库内时间片段 MMDDhhmm"
+        }
+      ],
+      "variants": [
+        {
+          "id": "chrome121-tbs048919",
+          "when": {
+            "weight": 238
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "048919"
+          },
+          "notes": null
+        },
+        {
+          "id": "chrome109-tbs047611",
+          "when": {
+            "weight": 24
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "109.0.5414.86",
+            "tbs": "047611"
+          },
+          "notes": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 soul/android 400 条真实 UA；token/time/abi 属会话层，由 ua_builder 按 rng 生成或由 session 注入。",
+      "requires": [
+        "model",
+        "build"
+      ],
+      "applies_chrome_matrix": false
+    },
+    {
+      "id": "soul.ios",
+      "app": "soul",
+      "platform": "ios",
+      "template": "Mozilla/5.0 (iPhone; CPU iPhone OS {os_us} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 SoulBegin-iOS-{soul_version}-{net_type}-SoulEnd",
+      "tokens": {
+        "os_us": {
+          "source": "derived.os_us",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "soul_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "net_type": {
+          "source": "session.net_type",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {},
+      "invariants": [],
+      "variants": [],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 soul/iphone 207 条真实 UA。",
+      "requires": [],
+      "applies_chrome_matrix": false
+    }
+  ],
+  "notes": "灵魂壳：Android 的 SoulApp 段带会话 token/time/abi；iOS 只有 SoulBegin-iOS-ver-net-SoulEnd。"
+}

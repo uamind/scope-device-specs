@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "app": "qq",
+  "shells": [
+    {
+      "id": "qq.android",
+      "app": "qq",
+      "platform": "android",
+      "template": "Mozilla/5.0 (Linux; Android {os_version}; {model} Build/{build_id}; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/{chrome_version} MQQBrowser/{mqq_version} TBS/{tbs} Mobile Safari/537.36 V1_AND_SQ_{sq_ver}_{qq_build}_YYB_D QQ/{qq_version} NetType/{net_type} WebP/0.3.0 AppId/{appid} Pixel/{pixel_width} StatusBarHeight/{status_bar_px} SimpleUISwitch/{simple_ui_switch} QQTheme/{qq_theme} StudyMode/{study_mode} CurrentMode/{current_mode} CurrentFontScale/{font_scale} GlobalDensityScale/{density_scale} AllowLandscape/false InMagicWin/0",
+      "tokens": {
+        "os_version": {
+          "source": "model.os.variants.version",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "model": {
+          "source": "model.identity.model",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "build_id": {
+          "source": "derived.build_id",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "chrome_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "mqq_version": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "tbs": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "sq_ver": {
+          "source": "derived.sq_ver",
+          "required": true,
+          "pattern": null,
+          "description": "版本池 ver 的前三段，如 9.2.27",
+          "example": null
+        },
+        "qq_build": {
+          "source": "version.build",
+          "required": true,
+          "pattern": null,
+          "description": "V1_AND_SQ_{ver}_{build}_YYB_D 的 build 序号",
+          "example": null
+        },
+        "qq_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "net_type": {
+          "source": "session.net_type",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "appid": {
+          "source": "version.appid",
+          "required": true,
+          "pattern": null,
+          "description": "QQ AppId 随版本变化，必须来自版本池",
+          "example": null
+        },
+        "pixel_width": {
+          "source": "derived.pixel_width",
+          "required": true,
+          "pattern": null,
+          "description": "== display.physical.width_px",
+          "example": null
+        },
+        "status_bar_px": {
+          "source": "derived.status_bar_px",
+          "required": true,
+          "pattern": null,
+          "description": "round(status_bar_dp × dpi/160)",
+          "example": null
+        },
+        "simple_ui_switch": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "qq_theme": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "study_mode": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "current_mode": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "font_scale": {
+          "source": "derived.font_scale",
+          "required": true,
+          "pattern": null,
+          "description": "vendor_overrides.font_scale 观测值优先，缺省回退壳 constants.font_scale",
+          "example": null
+        },
+        "density_scale": {
+          "source": "derived.density_scale",
+          "required": true,
+          "pattern": null,
+          "description": "vendor_overrides.density_scale 观测优先；缺省回退壳常量 0.9（库内众数 155/297），不与 dpi 交叉校验",
+          "example": null
+        }
+      },
+      "constants": {
+        "mqq_version": "6.2",
+        "simple_ui_switch": "0",
+        "qq_theme": "1000",
+        "study_mode": "0",
+        "current_mode": "0",
+        "font_scale": "1.0",
+        "density_scale": "0.9"
+      },
+      "tables": {
+        "status_bar_dp": {
+          "10": 24,
+          "11": 24,
+          "12": 24,
+          "13": 24,
+          "14": 24,
+          "15": 24,
+          "16": 24,
+          "17": 24
+        }
+      },
+      "invariants": [
+        {
+          "id": "pixel-width",
+          "kind": "equals",
+          "lhs": "display.physical.width_px",
+          "rhs": "pixel_width",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "QQ Android Pixel/ == display.physical.width_px（计划书 §3.4）"
+        },
+        {
+          "id": "status-bar-from-density",
+          "kind": "range",
+          "lhs": "status_bar_px",
+          "rhs": "status_bar_dp × density_dpi/160",
+          "table": null,
+          "pattern": null,
+          "tolerance": 1,
+          "description": "StatusBarHeight 由 24dp × 密度推导（四舍五入）"
+        },
+        {
+          "id": "density-scale-plausible-range",
+          "kind": "range",
+          "lhs": "density_scale",
+          "rhs": "0.75–1.25",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "GlobalDensityScale 是 OEM 显示缩放（库内 0.86–0.91），不是密度比；合理区间 0.75–1.25，超出只告警，不与 dpi 交叉。"
+        },
+        {
+          "id": "appid-from-pool",
+          "kind": "equals",
+          "lhs": "appid",
+          "rhs": "version.appid",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "AppId 随 QQ 版本变化，只能取版本池登记值"
+        }
+      ],
+      "variants": [
+        {
+          "id": "tbs047925",
+          "when": {
+            "weight": 114
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "047925"
+          },
+          "notes": null
+        },
+        {
+          "id": "tbs047907",
+          "when": {
+            "weight": 60
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "047907"
+          },
+          "notes": null
+        },
+        {
+          "id": "tbs047921",
+          "when": {
+            "weight": 46
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "047921"
+          },
+          "notes": null
+        },
+        {
+          "id": "tbs047501",
+          "when": {
+            "weight": 41
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "047501"
+          },
+          "notes": null
+        },
+        {
+          "id": "tbs047919",
+          "when": {
+            "weight": 32
+          },
+          "template": null,
+          "constants": {
+            "chrome_version": "121.0.6167.71",
+            "tbs": "047919"
+          },
+          "notes": null
+        }
+      ],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 qq/android 515 条真实 UA；Chrome/TBS 组合按库内条数加权，status_bar_dp 由 shell tables 提供（24dp，计划书 §3.4），缺版本直接拒绝合成。 GlobalDensityScale 观测优先，缺省用常量 0.9（库内众数 155/297）；不再与 (dpi/160)/pixel_ratio 比较。",
+      "requires": [
+        "model",
+        "display",
+        "build"
+      ],
+      "applies_chrome_matrix": false
+    },
+    {
+      "id": "qq.ios",
+      "app": "qq",
+      "platform": "ios",
+      "template": "Mozilla/5.0 (iPhone; CPU iPhone OS {os_us} like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 QQ/{qq_version} V1_IPH_SQ_{sq_ver}_{iph_sq_build}_APP_A Pixel/{pixel_width} MiniAppEnable SimpleUISwitch/{simple_ui_switch} StudyMode/{study_mode} CurrentMode/{current_mode} CurrentFontScale/{font_scale_ios} QQTheme/{qq_theme} AppId/{appid} Core/WKWebView Device/Apple({marketname}) NetType/{net_type} QQExt/0 QBWebViewType/1 WKType/1",
+      "tokens": {
+        "os_us": {
+          "source": "derived.os_us",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "qq_version": {
+          "source": "version.ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "sq_ver": {
+          "source": "derived.sq_ver",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "iph_sq_build": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "pixel_width": {
+          "source": "derived.pixel_width",
+          "required": true,
+          "pattern": null,
+          "description": "== display.physical.width_px",
+          "example": null
+        },
+        "simple_ui_switch": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "study_mode": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "current_mode": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "font_scale_ios": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "qq_theme": {
+          "source": "constant",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        },
+        "appid": {
+          "source": "version.appid",
+          "required": true,
+          "pattern": null,
+          "description": "必须来自版本池",
+          "example": null
+        },
+        "marketname": {
+          "source": "derived.marketname",
+          "required": true,
+          "pattern": null,
+          "description": "== identity.marketname",
+          "example": null
+        },
+        "net_type": {
+          "source": "session.net_type",
+          "required": true,
+          "pattern": null,
+          "description": null,
+          "example": null
+        }
+      },
+      "constants": {
+        "iph_sq_build": "1",
+        "simple_ui_switch": "0",
+        "study_mode": "0",
+        "current_mode": "0",
+        "font_scale_ios": "1.000000",
+        "qq_theme": "1000"
+      },
+      "invariants": [
+        {
+          "id": "pixel-width-ios",
+          "kind": "equals",
+          "lhs": "display.physical.width_px",
+          "rhs": "pixel_width",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "QQ iOS Pixel/ == display.physical.width_px"
+        },
+        {
+          "id": "device-apple-marketname",
+          "kind": "equals",
+          "lhs": "identity.marketname",
+          "rhs": "Device/Apple(...)",
+          "table": null,
+          "pattern": null,
+          "tolerance": null,
+          "description": "Device/Apple(name) 必须等于 identity.marketname（计划书 §3.4）"
+        }
+      ],
+      "variants": [],
+      "sources": [
+        {
+          "source": "device_library",
+          "ref": "js/DeviceDataDecode.json@d115cc9",
+          "sha256": "64501cd27e538a3be0edb7ed3950c6425122a82d6db1836f189a6f14b034ea8b",
+          "fetched_at": null,
+          "url": null,
+          "license": null
+        }
+      ],
+      "notes": "文法取自库内 qq/iphone 177 条真实 UA；V1_IPH_SQ_…_1_APP_A 的序号固定 1。",
+      "requires": [
+        "model",
+        "display"
+      ],
+      "applies_chrome_matrix": false
+    }
+  ],
+  "notes": "QQ 壳：Android 多出 Pixel/StatusBarHeight/GlobalDensityScale 三个 UA 观测字段；DensityScale 观测优先，缺省常量 0.9。"
+}

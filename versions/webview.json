@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "app": "webview",
+  "sources": [
+    {
+      "source": "device_library_v2",
+      "ref": "d115cc9",
+      "sha256": "dee311c7449516c1fe6612e35b79e15a5b7a8e7d30a8959d82c0128e29a36038",
+      "fetched_at": null
+    }
+  ],
+  "updated_at": "2026-11-25T15:04:39+08:00",
+  "android": {
+    "pool": [
+      {
+        "ver": "75",
+        "hex": null,
+        "chrome_version": "75.0.3770.156",
+        "min_os": "10",
+        "max_os": "10",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "81",
+        "hex": null,
+        "chrome_version": "81.0.4044.138",
+        "min_os": "10",
+        "max_os": "10",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "83",
+        "hex": null,
+        "chrome_version": "83.0.4103.106",
+        "min_os": "10",
+        "max_os": "11",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 83.0.4103.101×1, 83.0.4103.106×11；取众数 83.0.4103.106"
+      },
+      {
+        "ver": "87",
+        "hex": null,
+        "chrome_version": "87.0.4280.141",
+        "min_os": "11",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "88",
+        "hex": null,
+        "chrome_version": "88.0.4324.93",
+        "min_os": "10",
+        "max_os": "10",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "92",
+        "hex": null,
+        "chrome_version": "92.0.4515.105",
+        "min_os": "10",
+        "max_os": "10",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "96",
+        "hex": null,
+        "chrome_version": "96.0.4664.104",
+        "min_os": "12",
+        "max_os": "12",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "97",
+        "hex": null,
+        "chrome_version": "97.0.4692.98",
+        "min_os": "10",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "99",
+        "hex": null,
+        "chrome_version": "99.0.4844.88",
+        "min_os": "10",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "101",
+        "hex": null,
+        "chrome_version": "101.0.4951.74",
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "103",
+        "hex": null,
+        "chrome_version": "103.0.5060.129",
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "104",
+        "hex": null,
+        "chrome_version": "104.0.5112.97",
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "114",
+        "hex": null,
+        "chrome_version": "114.0.5735.196",
+        "min_os": "10",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "116",
+        "hex": null,
+        "chrome_version": "116.0.0.0",
+        "min_os": "13",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "117",
+        "hex": null,
+        "chrome_version": "117.0.0.0",
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "118",
+        "hex": null,
+        "chrome_version": "118.0.0.0",
+        "min_os": "14",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "120",
+        "hex": null,
+        "chrome_version": "120.0.6099.193",
+        "min_os": "13",
+        "max_os": "14",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "121",
+        "hex": null,
+        "chrome_version": "121.0.6167.71",
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "126",
+        "hex": null,
+        "chrome_version": "126.0.6478.71",
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "128",
+        "hex": null,
+        "chrome_version": "128.0.6613.127",
+        "min_os": "13",
+        "max_os": "13",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "130",
+        "hex": null,
+        "chrome_version": "130.0.6723.86",
+        "min_os": "14",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 130.0.6723.103×1, 130.0.6723.58×1, 130.0.6723.86×2；取众数 130.0.6723.86"
+      },
+      {
+        "ver": "131",
+        "hex": null,
+        "chrome_version": "131.0.6778.260",
+        "min_os": "15",
+        "max_os": "15",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "134",
+        "hex": null,
+        "chrome_version": "134.0.6998.136",
+        "min_os": "10",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 134.0.6998.135×8, 134.0.6998.136×36；取众数 134.0.6998.136"
+      },
+      {
+        "ver": "135",
+        "hex": null,
+        "chrome_version": "135.0.7049.78",
+        "min_os": "15",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "137",
+        "hex": null,
+        "chrome_version": "137.0.7151.115",
+        "min_os": "15",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "138",
+        "hex": null,
+        "chrome_version": "138.0.7204.179",
+        "min_os": "10",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": "chrome_version 观测 138.0.7204.157×5, 138.0.7204.168×3, 138.0.7204.179×48, 138.0.7204.180×24, 138.0.7204.63×1；取众数 138.0.7204.179"
+      },
+      {
+        "ver": "140",
+        "hex": null,
+        "chrome_version": "140.0.7339.207",
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "143",
+        "hex": null,
+        "chrome_version": "143.0.7499.192",
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "144",
+        "hex": null,
+        "chrome_version": "144.0.7559.59",
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      },
+      {
+        "ver": "147",
+        "hex": null,
+        "chrome_version": "147.0.7727.137",
+        "min_os": "16",
+        "max_os": "16",
+        "source": "device_library_v2",
+        "notes": null
+      }
+    ],
+    "ratio": {
+      "75": 0.003164556965,
+      "81": 0.006329113924,
+      "83": 0.037974683544,
+      "87": 0.009493670886,
+      "88": 0.003164556962,
+      "92": 0.003164556962,
+      "96": 0.003164556962,
+      "97": 0.117088607595,
+      "99": 0.037974683544,
+      "101": 0.009493670886,
+      "103": 0.03164556962,
+      "104": 0.003164556962,
+      "114": 0.139240506329,
+      "116": 0.04746835443,
+      "117": 0.009493670886,
+      "118": 0.006329113924,
+      "120": 0.012658227848,
+      "121": 0.003164556962,
+      "126": 0.03164556962,
+      "128": 0.003164556962,
+      "130": 0.012658227848,
+      "131": 0.003164556962,
+      "134": 0.139240506329,
+      "135": 0.006329113924,
+      "137": 0.034810126582,
+      "138": 0.256329113924,
+      "140": 0.003164556962,
+      "143": 0.018987341772,
+      "144": 0.003164556962,
+      "147": 0.003164556962
+    },
+    "rev_policy": "none",
+    "abi": [
+      "arm64"
+    ]
+  },
+  "notes": "Android WebView 池：只取根库 browser/android 中带 ; wv) 的 316 条；ver=Chrome 主版本，chrome_version=该主版本观测众数全版本；不带品牌的非 wv 系统浏览器不在本池。"
+}

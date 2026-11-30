@@ -1,0 +1,66 @@
+# SCOPE device specs
+
+SCOPE 巡界的机型规格数据仓库。桌面端与 Android APK 共用同一份 manifest 拉取更新；
+客户端只读，写入只发生在本仓库的 PR 流程里。
+
+## 当前数据
+
+| 项 | 值 |
+|---|---|
+| data_version | 2026.11.30.1 |
+| models | 692（Android 671 / iOS 21） |
+| variants | 969（Android 851 / iOS 118） |
+| shells | 9 条，覆盖 5 个 App |
+| files | 30 个 |
+
+## 目录
+
+- `manifest.json`：客户端唯一入口，列出每个文件的 `sha256` / `bytes` / `records`。
+- `manifest.sig`：ECDSA P-256 分离签名，覆盖 `manifest.json` 的原始字节（CI 生成）。
+- `models/android/NN.jsonl`：16 个分片，按 `sha256(model.id)` 前缀分桶。
+- `shells/`、`versions/`：UA 壳文法与各 App 版本池。
+- `schema/`：机型 / 壳 / 版本池的 JSON Schema。
+- `SHA256SUMS`：所有数据文件的摘要，`sha256sum -c SHA256SUMS` 可直接校验。
+- `tools/`：`rebuild_manifest.py`（校验 / 重算 manifest 与摘要）、`sign_manifest.py`（签名 / 验签）。
+- `.github/workflows/publish.yml`：CI 校验 → 生成 manifest → 签名 → 打 tag → 发布 Release。
+
+## 客户端怎么拉
+
+1. `GET <base>/manifest.json`（带 `If-None-Match`）。
+2. 比较 `data_version`，只下载 `files[].sha256` 变化的文件。
+3. 校验 sha256 → 验签 → 落盘 → 原子切换。
+
+镜像只需同步仓库内容；客户端支持 jsDelivr / Gitee raw / 自建对象存储。
+
+## 怎么发布新版本
+
+数据改动只走 PR；正式签名由 `.github/workflows/publish.yml` 生成，本机不落私钥。
+
+1. 改 `models/` 或 `shells/`、`versions/`，每条记录必须带 `sources` 与 `evidence`。
+2. 本地先跑同款校验，红了别推：
+
+```bash
+sha256sum -c SHA256SUMS
+python3 tools/rebuild_manifest.py --check
+```
+
+数据改了就重算 manifest 与摘要（`--write` 只重算派生字段，数据没动则输出字节不变）：
+
+```bash
+python3 tools/rebuild_manifest.py --write --data-version 2026.12.01.1 --stamp
+```
+
+3. PR 合入 main 后手动触发 Actions 的 `publish`：校验 → 生成 manifest → 用 Secrets 里的私钥签名 →
+   回写 `manifest.json` / `manifest.sig` / `SHA256SUMS` → 打 tag `spec-<data_version>` →
+   发布 Release（`spec-pack.tar.zst` + `spec-pack.tar.zst.sha256`）。
+
+### 密钥与 Secrets
+
+| 名称 | 类型 | 用途 |
+|---|---|---|
+| `SPEC_SIGNING_KEY_PEM` | Secret | EC P-256 私钥 PEM，只写进 `$RUNNER_TEMP`，签完立即删除 |
+| `SPEC_SIGNING_KEY_ID` | Variable | 可选，签名里的 `key_id`，默认 `specs-2026` |
+
+- 私钥永不入库：`.gitignore` 挡掉 `*.pem` / `*.key` / `*.p12` 等，CI 另有一步「仓库内无私钥」兜底。
+- 公钥入库到 `keys/spec-signing-public.pem`（客户端与 CI 共用）；缺这个文件时发布流程只告警、不阻断。
+- 签名格式：`{"alg":"ecdsa-p256-sha256","key_id":"…","value":"<base64(r||s)>"}`，覆盖 `manifest.json` 的原始字节。
