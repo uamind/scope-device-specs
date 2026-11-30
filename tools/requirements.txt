@@ -1,0 +1,2 @@
+# 签名 / 验签的可选依赖；装不上时 tools/*.py 会自动回退到 openssl 命令行。
+cryptography>=46.0.5

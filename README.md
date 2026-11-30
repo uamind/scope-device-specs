@@ -21,7 +21,7 @@ SCOPE 巡界的机型规格数据仓库。桌面端与 Android APK 共用同一�
 - `shells/`、`versions/`：UA 壳文法与各 App 版本池。
 - `schema/`：机型 / 壳 / 版本池的 JSON Schema。
 - `SHA256SUMS`：所有数据文件的摘要，`sha256sum -c SHA256SUMS` 可直接校验。
-- `tools/`：`rebuild_manifest.py`（校验 / 重算 manifest 与摘要）、`sign_manifest.py`（签名 / 验签）。
+- `tools/`：`rebuild_manifest.py`（校验 / 重算 manifest 与摘要）、`sign_manifest.py`（签名 / 验签）、`verify_manifest.py`（离线验签，不碰私钥）、`requirements.txt`（签名用的可选依赖）。
 - `.github/workflows/publish.yml`：CI 校验 → 生成 manifest → 签名 → 打 tag → 发布 Release。
 
 ## 客户端怎么拉
@@ -64,3 +64,54 @@ python3 tools/rebuild_manifest.py --write --data-version 2026.12.01.1 --stamp
 - 私钥永不入库：`.gitignore` 挡掉 `*.pem` / `*.key` / `*.p12` 等，CI 另有一步「仓库内无私钥」兜底。
 - 公钥入库到 `keys/spec-signing-public.pem`（客户端与 CI 共用）；缺这个文件时发布流程只告警、不阻断。
 - 签名格式：`{"alg":"ecdsa-p256-sha256","key_id":"…","value":"<base64(r||s)>"}`，覆盖 `manifest.json` 的原始字节。
+
+## 签名与验签
+
+`manifest.sig` 是对 `manifest.json` **原始字节**的 ECDSA P-256 / SHA-256 分离签名：
+
+```json
+{"alg":"ecdsa-p256-sha256","key_id":"specs-2026","value":"<base64(r||s，各 32 字节)>"}
+```
+
+| 动作 | 命令 |
+|---|---|
+| 签名（CI 用，私钥来自 Secrets） | `tools/sign_manifest.py sign --key spec-signing.pem --key-id specs-2026` |
+| 离线验签（任意机器，只读公钥） | `tools/verify_manifest.py --public-key keys/spec-signing-public.pem` |
+
+- 两个脚本都可直接执行（`#!/usr/bin/env python3` + 可执行位）；签名/验签优先用 `cryptography`，
+  没装自动回退 `openssl` 命令行，所以标准环境零依赖也能跑。
+- 验签看的是字节：改一个字符、重排 JSON、末尾多一个换行都会失败（不做任何 JSON 规范化）。
+- 退出码：`0` 通过 / `1` 不通过（签名不匹配、`key_id` 不符、签名文件格式错）/ `2` 环境问题（缺公钥、两种后端都不可用）。
+- 签名文件缺失时 CI 不阻断（只在 `keys/spec-signing-public.pem` 存在时校验），密钥生成 / 轮换 / 泄漏处置见 `keys/README.md`。
+
+### 自测记录
+
+2026-11-30 本机（macOS arm64 / Python 3.15.2 / openssl 4.1.0），密钥用 `openssl` 临时生成在 `/tmp`，跑完即删：
+
+```text
+$ openssl ecparam -name prime256v1 -genkey -noout -out /tmp/spec-selftest/priv.pem
+$ openssl ec -in /tmp/spec-selftest/priv.pem -pubout -out /tmp/spec-selftest/pub.pem
+
+$ ./tools/sign_manifest.py sign --key /tmp/spec-selftest/priv.pem --key-id selftest-2026 \
+    --manifest manifest.json --out /tmp/spec-selftest/manifest.sig
+SIGNED  manifest.json -> /tmp/spec-selftest/manifest.sig  key_id=selftest-2026  sha256=07b17924e64e…  backend=openssl
+
+$ ./tools/verify_manifest.py --public-key /tmp/spec-selftest/pub.pem --sig /tmp/spec-selftest/manifest.sig
+VERIFIED  manifest.json  key_id=selftest-2026  sha256=07b17924e64e…  backend=openssl   # exit 0
+
+$ # 把 offset 100 的字节取反一位：0x0a -> 0x0b
+$ ./tools/verify_manifest.py --public-key /tmp/spec-selftest/pub.pem \
+    --manifest /tmp/spec-selftest/tampered.json --sig /tmp/spec-selftest/manifest.sig
+::error::验签失败：签名与 manifest.json 原始字节不匹配（内容被改过或公钥不对）   # exit 1
+```
+
+| 用例 | 期望 | 实测 |
+|---|---|---|
+| 原文 + 正确公钥 | 通过 | `VERIFIED`，exit 0 |
+| 改 1 字节（offset 100） | 失败 | `::error::验签失败…`，exit 1 |
+| 只追加一个换行（JSON 语义不变） | 失败 | exit 1 |
+| `--expect-key-id` 写错 | 失败 | `key_id 应为 'specs-2026'`，exit 1 |
+| 换成另一把公钥 | 失败 | exit 1 |
+| openssl 签名 → cryptography 验签 | 通过 | `backend=cryptography`，exit 0 |
+| cryptography 签名 → openssl 验签 | 通过 | `backend=openssl`，exit 0 |
+| 两种签名用 `openssl dgst -sha256 -verify` 独立复核 | 通过 | `Verified OK` ×2 |

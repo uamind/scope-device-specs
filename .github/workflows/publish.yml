@@ -51,6 +51,28 @@ jobs:
       - name: manifest 与磁盘数据一致
         run: python tools/rebuild_manifest.py --check
 
+      - name: 签名链路自检（临时密钥，跑完即删）
+        env:
+          TMP_KEY: ${{ runner.temp }}/selftest-signing.pem
+          TMP_SIG: ${{ runner.temp }}/selftest.sig
+          TMP_TAMPERED: ${{ runner.temp }}/tampered.json
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$TMP_KEY" "$TMP_KEY.pub" "$TMP_SIG" "$TMP_TAMPERED"' EXIT
+          openssl ecparam -name prime256v1 -genkey -noout -out "$TMP_KEY"
+          openssl ec -in "$TMP_KEY" -pubout -out "$TMP_KEY.pub" 2>/dev/null
+          python tools/sign_manifest.py sign --key "$TMP_KEY" --key-id ci-selftest \
+            --manifest manifest.json --out "$TMP_SIG"
+          python tools/verify_manifest.py --public-key "$TMP_KEY.pub" \
+            --manifest manifest.json --sig "$TMP_SIG"
+          python -c "import pathlib; d=bytearray(pathlib.Path('manifest.json').read_bytes()); d[100]^=1; pathlib.Path('$TMP_TAMPERED').write_bytes(bytes(d))"
+          if python tools/verify_manifest.py --public-key "$TMP_KEY.pub" \
+              --manifest "$TMP_TAMPERED" --sig "$TMP_SIG"; then
+            echo "::error::改了 1 个字节仍然验签通过，签名链路有问题"
+            exit 1
+          fi
+          echo "签名链路自检通过：原文验签 OK、改 1 字节验签失败"
+
       - name: workflow YAML 可解析
         run: python -c "import glob, yaml; [yaml.safe_load(open(p, encoding='utf-8')) for p in sorted(glob.glob('.github/workflows/*.yml'))]; print('yaml ok')"
 
@@ -148,11 +170,11 @@ jobs:
           test ! -e "$key"
           echo "私钥已从 runner 删除"
 
-      - name: 验签（公钥）
+      - name: 验签（公钥，离线脚本）
         run: |
           set -euo pipefail
           if [ -f keys/spec-signing-public.pem ]; then
-            python tools/sign_manifest.py verify \
+            python tools/verify_manifest.py \
               --public-key keys/spec-signing-public.pem \
               --manifest manifest.json \
               --sig manifest.sig \
