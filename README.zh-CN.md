@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="License: CC BY 4.0" src="https://img.shields.io/badge/license-CC--BY--4.0-lightgrey.svg"></a>
   <a href="https://github.com/uamind/scope-device-specs/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/uamind/scope-device-specs?style=social"></a>
   <a href="https://github.com/uamind/scope-device-specs/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/uamind/scope-device-specs"></a>
-  <img alt="data_version" src="https://img.shields.io/badge/data__version-2026.11.30.1-blue">
+  <img alt="data_version" src="https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/uamind/scope-device-specs/main/manifest.json&query=%24.data_version&label=data_version&color=blue">
 </p>
 
 SCOPE 巡界的机型规格数据仓库。桌面端与 Android APK 共用同一份 manifest 拉取更新；
